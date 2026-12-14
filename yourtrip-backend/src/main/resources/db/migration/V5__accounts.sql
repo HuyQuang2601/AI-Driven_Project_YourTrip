@@ -1,0 +1,8 @@
+CREATE TABLE app_account (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    password_hash VARCHAR(256) NOT NULL,
+    role VARCHAR(16) NOT NULL CHECK (role IN ('CUSTOMER','ADMIN'))
+);
+ALTER TABLE trip ADD COLUMN owner_id BIGINT NULL,
+    ADD FOREIGN KEY (owner_id) REFERENCES app_account(id);

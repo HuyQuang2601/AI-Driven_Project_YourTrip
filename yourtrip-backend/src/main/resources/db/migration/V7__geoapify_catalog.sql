@@ -1,0 +1,3 @@
+﻿ALTER TABLE destination ADD COLUMN geoapify_id VARCHAR(2048),
+    ADD COLUMN geoapify_key CHAR(64) UNIQUE,
+    ADD COLUMN cost_confirmed BOOLEAN NOT NULL DEFAULT TRUE;

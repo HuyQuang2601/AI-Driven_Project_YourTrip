@@ -1,0 +1,74 @@
+{
+  "city": "Hà Nội",
+  "center": "Hồ Hoàn Kiếm",
+  "lon": 105.852,
+  "lat": 21.0287,
+  "radius": 15000,
+  "places": [
+    {
+      "id": "5170c0c1f18f765a405977971d7c61073540f00101f901250703000000000092031148e1bb9320486fc3a06e204b69e1babf6d",
+      "name": "Hồ Hoàn Kiếm",
+      "address": "Phường Hoàn Kiếm, Hà Nội, 11024, Việt Nam",
+      "categories": [
+        "natural",
+        "natural.water",
+        "natural.water.inland"
+      ]
+    },
+    {
+      "id": "5146ce81c7cc755a40598ef985f1d3093540f00102f9011b0f8a2900000000920319486fc3a06e67207468c3a06e68205468c4836e67204c6f6e67",
+      "name": "Hoàng thành Thăng Long",
+      "address": "Hoàng thành Thăng Long, Phường Ba Đình, Hà Nội, 11120, Việt Nam",
+      "categories": [
+        "leisure",
+        "leisure.park",
+        "tourism",
+        "tourism.sights",
+        "tourism.sights.castle"
+      ]
+    },
+    {
+      "id": "51fe9cec3220735a4059fbcb0a84420a3540f00102f901da0543140000000092032742e1baa36f2074c3a06e672044c3a26e2074e1bb99632068e1bb8d63205669e1bb8774204e616d",
+      "name": "Bảo tàng Dân tộc học Việt Nam",
+      "address": "Bảo tàng Dân tộc học Việt Nam, Đường Nguyễn Văn Huyên, Phường Nghĩa Đô, Hà Nội, 11307, Việt Nam",
+      "categories": [
+        "entertainment",
+        "entertainment.museum",
+        "fee"
+      ]
+    },
+    {
+      "id": "5146e74e352d765a40592895e81082063540f00102f90144f34514000000009203124e68c3a02074c3b92048e1bb8f61204cc3b2",
+      "name": "Nhà tù Hỏa Lò",
+      "address": "Nhà tù Hoả Lò, 1, Phố Hỏa Lò, Phường Cửa Nam, Hà Nội, 11018, Việt Nam",
+      "categories": [
+        "building",
+        "building.historic",
+        "building.tourism",
+        "entertainment",
+        "entertainment.museum",
+        "heritage"
+      ]
+    },
+    {
+      "id": "51961ca50218745a4059e60980d5db0e3540f00102f901170893000000000092030948e1bb932054c3a279",
+      "name": "Hồ Tây",
+      "address": "Hà Nội, 11214, Việt Nam",
+      "categories": [
+        "natural",
+        "natural.water",
+        "natural.water.inland"
+      ]
+    },
+    {
+      "id": "51985fbc8b80765a40592cd4e74efa053540f00102f9014e6ff8290000000092032142e1baa36f2074c3a06e67205068e1bba5206ee1bbaf205669e1bb8774204e616d",
+      "name": "Bảo tàng Phụ nữ Việt Nam",
+      "address": "Bảo tàng Phụ nữ Việt Nam, 36, Phố Lý Thường Kiệt, Phường Cửa Nam, Hà Nội, 11018, Việt Nam",
+      "categories": [
+        "entertainment",
+        "entertainment.museum",
+        "fee"
+      ]
+    }
+  ]
+}
