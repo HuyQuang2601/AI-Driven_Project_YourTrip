@@ -1,6 +1,6 @@
 package com.yourtrip.backend.trip;
 
-import com.yourtrip.backend.destination.TicketCatalog;
+import com.yourtrip.backend.destination.pricing.TicketCatalog;
 import java.math.BigInteger;
 import java.time.LocalDate;
 import java.util.Arrays;

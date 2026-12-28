@@ -1,20 +1,20 @@
 package com.yourtrip.backend.trip;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.yourtrip.backend.destination.TicketCatalog.Quote;
+import com.yourtrip.backend.destination.pricing.TicketCatalog.Quote;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
-import com.yourtrip.backend.destination.TicketCatalog.PriceType;
+import com.yourtrip.backend.destination.pricing.TicketCatalog.PriceType;
 
 public record Budget(
         @JsonFormat(shape=JsonFormat.Shape.STRING) BigInteger confirmed,
         @JsonFormat(shape=JsonFormat.Shape.STRING) BigInteger minimum,
         List<Missing> missing, Status status) {
     public enum Status { OVER, INCOMPLETE, WITHIN }
-    public record Missing(int day, String name, String reason) {}
+    public record Missing(int day, String name, String reason, com.yourtrip.backend.destination.pricing.CostKind costKind) {}
 
     public BigInteger total() { return missing.isEmpty() ? confirmed : null; }
 
@@ -47,13 +47,7 @@ public record Budget(
             }
             if (quote.minimumCost() != null)
                 minimum = minimum.add(BigInteger.valueOf(quote.minimumCost()));
-            String reason = quote.price()!=null && quote.priceType()==PriceType.UNKNOWN
-                    ? "REFERENCE" : switch (quote.priceType()) {
-                case FROM, FIXED -> quote.minimumCost() != null ? "FROM" :
-                        (quote.price().perPerson() ? "GUESTS" : "UNIT");
-                default -> quote.priceType().name();
-            };
-            missing.add(new Missing(day,name,reason));
+            missing.add(new Missing(day,name,quote.missingReason(),quote.costKind()));
         }
 
         Budget result(long limit) {

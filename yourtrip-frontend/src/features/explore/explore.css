@@ -1,0 +1,38 @@
+.explore .section-title { margin-bottom: 16px }
+.explore-groups,.explore-actions { display:flex; gap:8px; flex-wrap:wrap }
+.explore-groups button { background:white; color:var(--ink); padding:10px 17px; min-height:44px }
+.explore-groups [aria-pressed=true] { background:var(--leaf); border-color:var(--leaf); color:white }
+.explore-actions { justify-content:center; margin:26px 0 }
+.explore [role=status] { font-size:.9rem; color:var(--muted); margin:14px 0 }
+.place-meta { color:var(--leaf); font-size:.9rem; font-weight:600; margin:6px 0 }
+@media(max-width:600px) {
+  .explore-groups button { flex:auto; padding:9px 12px }
+  .explore .category select { min-width:0 }
+  .explore .section-title h2 { font-size:1.32rem }
+}
+
+
+.catalog .coast-hero {border-radius:var(--radius);min-height:136px}
+.catalog .switcher {margin:10px 0 20px}
+.search-row {display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.search-input {position:relative;flex:1}
+.search-input svg {position:absolute;top:14px;left:14px;color:var(--leaf)}
+.search-input input {padding-left:44px}
+.search-row button {min-height:47px}
+.search-row [aria-pressed=true] {background:var(--wash);border-color:var(--leaf);color:var(--leaf)}
+.saved-note {margin-bottom:16px;font-size:.9rem}
+.explore .section-title h2 {font-size:1.15rem}
+.explore .explore-groups button {border-radius:24px}
+.explore .explore-groups button:not([aria-pressed=true]):hover {background:var(--wash)}
+.catalog .explore>p[role=status] {font-size:.86rem;padding:0;background:none;border:0;color:var(--muted);margin:16px 0}
+@media(max-width:580px){
+  .explore-groups {display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .explore-groups button {grid-column:span 2;padding:8px 3px;font-size:.83rem}
+  .explore-groups button:nth-last-child(-n+2) {grid-column:span 3}
+  .search-row {gap:8px}
+  .search-row button {padding:9px;font-size:.83rem}
+  .search-input input {padding-left:32px;font-size:1rem}
+  .search-input svg {left:8px}
+  .catalog .switcher {gap:16px}
+  .catalog .switcher button {font-size:.86rem}
+}

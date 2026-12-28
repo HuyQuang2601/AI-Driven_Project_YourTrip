@@ -1,0 +1,105 @@
+/* Shared surfaces and controls */
+.sr-only {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.office .ranking .panel {box-shadow:none}
+.mast {background:white}
+.mast-inner {min-height:74px}
+.mast .brand span {color:#10816c;font-weight:600}
+.mast .brand svg {background:#006453;color:#ffdc9f}
+.mast .session {border-radius:30px;min-height:44px}
+button,.primary,.session,.create,.plan-link,.rail a,.mast nav a,.saved a,input,textarea,select {
+  transition:background-color var(--quick),border-color var(--quick),color var(--quick),box-shadow var(--quick),transform var(--quick)
+}
+button,.primary,input,select,textarea {border-radius:var(--control)}
+input:focus-visible,select:focus-visible,textarea:focus-visible {
+  border-color:var(--leaf);outline:2px solid var(--leaf);outline-offset:1px;box-shadow:0 0 0 5px #01645212
+}
+:is(button:not(:disabled):not([aria-haspopup]),.primary,.create,.session,.plan-link):active {transform:scale(.975)}
+button[aria-busy=true] {cursor:progress;opacity:.86}
+button[aria-busy=true]::after {
+  content:'';border:2px solid #ffffff60;border-top-color:white;border-radius:50%;width:14px;height:14px;flex:none
+}
+.panel,.saved a,.auth-panel,.empty,.office .management form,.metrics>*,.ranking {
+  box-shadow:var(--shadow);border-radius:var(--radius)
+}
+.auth-photo {border-radius:var(--radius) 0 0 var(--radius);padding:24px}
+.auth-photo .hn-credit {color:white}
+.auth-panel {border-radius:0 var(--radius) var(--radius) 0}
+.auth-panel .primary {min-height:50px}
+.auth-panel>button {text-decoration:none}
+.auth-panel>button:hover {text-decoration:underline}
+.empty {text-align:center;background:white}
+.builder .overview>img {object-position:50% 67%;margin-bottom:0;border-radius:14px}
+.overview .hn-credit {margin-bottom:20px}
+.builder legend {margin-bottom:8px}
+.builder label small {font-weight:400}
+.builder .modes {background:#edf3ef}
+.builder .ai-options {border-top:1px solid var(--edge);padding-top:22px}
+.builder .ai-options h2 {color:var(--leaf)}
+.builder .primary {min-height:50px}
+.day-title,.preview-day h3 {background:#e2f3ec;border-radius:12px}
+.trip-day ol {margin-left:6px;padding-left:18px;border-left:2px solid #ebc78e}
+.trip-day ol li {position:relative}
+.trip-day ol li::before {content:'';position:absolute;left:-25px;top:22px;background:var(--leaf);border-radius:50%;width:12px;height:12px;box-shadow:0 0 0 4px white}
+.trip-day .activity-price {margin-top:6px}
+.trip-day form select {text-overflow:ellipsis}
+.planner :is(.overview,.trip-day) {overflow-wrap:anywhere}
+.planner .actions {flex-wrap:wrap}
+.planner .cost-row b {font-size:1.02rem}
+.planner .saved a:hover {box-shadow:0 10px 26px #103e3215}
+.planner .backlink {color:var(--leaf)}
+:where(.office,.planner,.catalog) [role=status]:not(:empty):not(.skeleton) {border-left:3px solid #368671}
+html:has(dialog:modal) {overflow:hidden}
+dialog:modal:not(.drawer) {border-radius:var(--radius);box-shadow:0 22px 90px #051c2240;max-height:90dvh;overscroll-behavior:contain}
+dialog:modal::backdrop {background:#041f21a3;backdrop-filter:blur(4px)}
+@media(max-width:790px){
+  .auth-panel {border-radius:var(--radius);padding:24px}
+  .mast-inner {min-height:66px}
+  .mast nav:not(.expanded) {display:grid;position:absolute;top:100%;left:0;width:100%;visibility:hidden;opacity:0;transform:translateY(-8px);pointer-events:none;padding:10px 5% 22px;gap:0;background:white}
+  .mast nav {transition:visibility 180ms,opacity var(--quick),transform var(--quick)}
+  .mast nav.expanded {background:white;border-radius:0 0 18px 18px;box-shadow:0 18px 25px #13392e16}
+  .mast .session {font-size:.84rem;padding:9px 13px}
+}
+@media(max-width:580px){
+  .planner .page-title {align-items:flex-start;flex-direction:column}
+  .planner .page-title a {width:100%}
+  .trip-day .actions button {padding:9px}
+  .planner .panel {padding:18px}
+}
+
+/* Loading placeholders retain readable, live status labels. */
+.skeleton[role=status] {display:grid;gap:18px;background:transparent;padding:0;margin:20px 0}
+.skeleton.tiles {grid-template-columns:repeat(3,minmax(0,1fr))}
+.skeleton>div {background:white;border:1px solid var(--edge);border-radius:var(--radius);padding:18px}
+.skeleton.tiles>div::before,.skeleton i {content:'';display:block;border-radius:10px;background:#e3ede8}
+.skeleton.tiles>div::before {aspect-ratio:1.72;margin-bottom:18px}
+.skeleton i {height:16px;width:62%}
+.skeleton i+i {width:85%;margin-top:10px;height:12px}
+@media(max-width:980px){.skeleton.tiles {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.skeleton.tiles {grid-template-columns:1fr}}
+
+/* Motion is progressive. No animation is required to reveal content. */
+@keyframes enter {from {opacity:0;transform:translateY(10px)}}
+@keyframes fade {from {opacity:0}}
+@keyframes spin {to {transform:rotate(1turn)}}
+@keyframes pulse {50% {opacity:.6}}
+@keyframes save-heart {50% {transform:scale(1.2)}}
+@media(prefers-reduced-motion:no-preference){
+  main,.auth-panel form,.ai-options:not([hidden]),.explore,.builder {animation:enter 250ms var(--ease)}
+  .gallery img,[role=alert],.office tbody {animation:fade 220ms var(--ease)}
+  .favorite[aria-pressed=true] svg {animation:save-heart .25s var(--ease)}
+  .skeleton>div {animation:pulse 1.25s ease-in-out 3}
+  button[aria-busy=true]::after {animation:spin .85s linear infinite}
+  dialog {opacity:0;transform:translateY(14px);transition:opacity var(--quick),transform var(--quick),display 180ms allow-discrete,overlay 180ms allow-discrete}
+  dialog.drawer {transform:translateX(-100%)}
+  dialog[open],dialog.drawer[open] {opacity:1;transform:none}
+  dialog::backdrop {opacity:0;transition:opacity var(--quick),display 180ms allow-discrete,overlay 180ms allow-discrete}
+  dialog[open]::backdrop {opacity:1}
+  @starting-style {
+    dialog[open] {opacity:0;transform:translateY(14px)}
+    dialog.drawer[open] {opacity:0;transform:translateX(-100%)}
+    dialog[open]::backdrop {opacity:0}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after,dialog::backdrop {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

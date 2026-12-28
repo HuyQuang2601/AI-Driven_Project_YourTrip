@@ -1,7 +1,7 @@
 package com.yourtrip.backend;
 
 import com.sun.net.httpserver.HttpServer;
-import com.yourtrip.backend.destination.TicketCatalog;
+import com.yourtrip.backend.destination.pricing.TicketCatalog;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
@@ -61,6 +61,45 @@ class WeekFourTests {
 
     private void ensureHanoi() {
         db.sql("INSERT IGNORE INTO area(city,name) VALUES('Hà Nội','Khu vực Geoapify')").update();
+    }
+
+    @Test void approvedReviewsAndSavedTripsOrderCandidates() throws Exception {
+        var user=new TestSession(port);
+        String prefix="selection-"+java.util.UUID.randomUUID();
+        try{
+            user.signup(); user.login(); ensureHanoi();
+            var ids=new java.util.ArrayList<Long>();
+            for(String suffix:new String[]{"Unknown","Popular","Rated"}){
+                db.sql("""
+                  INSERT INTO destination(area_id,name,category,interest,estimated_vnd,cost_confirmed)
+                  SELECT MIN(id),?,'Tour',?,0,false FROM area WHERE city='Hà Nội'
+                  """).params(prefix+suffix,prefix).update();
+                ids.add(db.sql("SELECT id FROM destination WHERE name=?").param(prefix+suffix).query(Long.class).single());
+            }
+            db.sql("""
+                INSERT INTO destination_review(destination_id,account_id,stars,comment_text,status)
+                SELECT ?,id,5,'private review text',? FROM app_account WHERE email=?
+                """).params(ids.get(2),"APPROVED",user.email).update();
+            String input="""
+                {"days":1,"budget":1000,"name":"Example","preferences":"%s"}
+                """.formatted(prefix);
+            reply.set("""
+                {"days":[{"day":1,"activities":[%d]}]}
+                """.formatted(ids.get(1)));
+            var preview=user.ok("POST","plans/preview",input,200);
+            assertFalse(prompt.get().contains("private review text"));
+            user.ok("POST","plans/"+preview.path("id").asString()+"/save","{}",200);
+            var again=user.ok("POST","plans/preview",input,200);
+            assertEquals(1,again.path("days").get(0).path("activities").get(0).path("trips").asInt());
+            String sent=prompt.get();
+            assertTrue(sent.indexOf(prefix+"Rated")>=0 && sent.indexOf(prefix+"Rated")<sent.indexOf(prefix+"Popular"));
+            assertTrue(sent.indexOf(prefix+"Popular")<sent.indexOf(prefix+"Unknown"));
+        } finally {
+            db.sql("DELETE FROM plan_preview WHERE owner_id IN (SELECT id FROM app_account WHERE email=?)").param(user.email).update();
+            db.sql("DELETE FROM trip WHERE owner_id IN (SELECT id FROM app_account WHERE email=?)").param(user.email).update();
+            db.sql("DELETE FROM destination WHERE name LIKE ?").param(prefix+"%").update();
+            db.sql("DELETE FROM app_account WHERE email=?").param(user.email).update();
+        }
     }
 
     @Test void incompletePreviewSurvivesSaveAndManualExpenses() throws Exception {
@@ -157,9 +196,17 @@ class WeekFourTests {
             assertEquals("OVER",over.path("estimate").path("status").asString());
             var preview=user.ok("POST","plans/preview",input,200);
             assertTrue(prompt.get().contains(title));assertEquals(50,preview.get("total").asLong());
+            var quietInput=input.replace("{","{\"quiet\":true,\"startDate\":\"2080-03-06\",");
+            user.ok("POST","plans/preview",quietInput,200);
+            assertTrue(json.readTree(prompt.get()).path("messages").get(1).path("content").asString().contains("QUIET"));
+            user.ok("POST","plans/preview",quietInput.replace("2080-03-06","2080-04-06"),200);
+            assertFalse(json.readTree(prompt.get()).path("messages").get(1).path("content").asString().contains("QUIET"));
+            assertTrue(prompt.get().contains("30000"));
             var path="plans/"+preview.get("id").asString()+"/save";
             assertEquals(404,admin.call("POST",path,"{}").statusCode());
             db.sql("UPDATE destination SET is_open=false WHERE id=?").param(place).update();
+            assertEquals(422,user.call("POST","plans/preview",input).statusCode());
+            assertFalse(prompt.get().contains(title));
             assertEquals(409,user.call("POST",path,"{}").statusCode());
             assertEquals(0,user.ok("GET","trips","",200).size());
             db.sql("UPDATE destination SET is_open=true WHERE id=?").param(place).update();

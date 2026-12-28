@@ -1,0 +1,195 @@
+.office {
+  --rail:262px; --edge:#dfe5e5; --muted:#57696e; --ink:#182f35;
+  color:var(--ink); background:#f3f6f6; min-height:100vh; padding-left:var(--rail); font-size:15px
+}
+.office.compact {--rail:80px}
+.office :focus-visible {outline:3px solid #bf6b15;outline-offset:3px}
+.office .rail {background:#103f35;color:white;padding:0 14px 18px;border:0;position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:6;flex-direction:column}
+.office aside.rail,.office dialog[open].rail {display:flex}
+.rail-head,.office-bar {display:flex;align-items:center;gap:14px;min-height:70px}
+.rail-head {justify-content:space-between;padding:0 10px;border-bottom:1px solid #ffffff26}
+.rail .brand {color:white;text-decoration:none;font-size:1.52rem}
+.rail .brand svg {color:#153f34;background:#d3f3dc;width:34px;height:34px}
+.rail nav {margin:24px 0;display:grid;gap:6px}
+.rail nav a,.rail .return {display:flex;align-items:center;gap:13px;position:relative;color:#e1ede9;text-decoration:none;padding:13px 14px;border-radius:8px;font-weight:600;font-size:.92rem}
+.rail a:hover {background:#ffffff18;color:white}
+.rail a[aria-current] {background:#d9f4e5;color:#103f35}
+.rail .return {margin-top:auto}
+.rail :focus-visible {outline-color:#ffcf81}
+.office-bar {position:sticky;top:0;background:white;z-index:3;border-bottom:1px solid var(--edge);padding:0 clamp(16px,3vw,48px)}
+.office .office-bar button,.rail-head button,.office .close-editor {border:none;background:transparent;padding:10px;gap:8px}
+.office .office-bar button:hover,.office .close-editor:hover {background:var(--wash)}
+.rail-head button {color:white}
+.rail-head button:hover {background:#ffffff1f}
+.office-bar strong {font-size:1rem;margin-right:auto}
+.admin-email {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem;color:var(--muted)}
+.office .office-menu {display:none}
+.office .management {width:100%;max-width:1500px;margin:auto;padding:32px clamp(16px,3vw,48px) 70px;overflow-wrap:anywhere}
+.office h1 {font-size:clamp(1.6rem,2.5vw,2rem);margin-bottom:24px}
+.office h2 {font-size:1.18rem}
+.office button {gap:7px;font-size:.88rem}
+.office svg {flex:none}
+.office .management input,.office .management select {font-size:.94rem;min-height:44px}
+.office .management form,.office .management table,.office .panel,.metrics>*,.ranking,.office .reports li {border-radius:12px;background:white;border:1px solid var(--edge)}
+.office .management form {gap:18px;padding:22px}
+.office .actions {flex-wrap:wrap}
+.office .management th {font-weight:600;color:#42585e;background:#f9fbfa;font-size:.82rem}
+.office .management td,.office .management th {padding:15px 18px}
+.office .management tbody tr:hover {background:#f8fbfa}
+.office td:last-child,.office th:last-child {text-align:right}
+.office td:last-child .actions {justify-content:flex-end}
+.office td:last-child button {min-height:38px;padding:8px 12px;white-space:nowrap}
+.office td button svg,.office .source svg {width:16px;height:16px}
+.office td small {color:var(--muted)}
+.metrics {display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;margin-bottom:20px}
+.office .section-title {margin:0 0 20px}
+.metrics>* {position:relative;display:block;padding:24px;font-weight:600;color:var(--ink);text-decoration:none}
+.metrics a:hover {border-color:#5e9583}
+.metrics strong {display:block;font-size:2.2rem;margin:6px 0;line-height:1.35}
+.metrics small {color:var(--muted);font-weight:400}
+.metrics svg {width:46px;height:46px;background:#e5f5ed;padding:11px;border-radius:12px;position:absolute;right:22px;top:22px;color:#10614a}
+.metrics div svg {background:#eaf1fb;color:#305988}
+.ranking {padding:24px 0}
+.ranking h2,.ranking>p {margin:0 24px}
+.ranking>p {font-size:.9rem;margin-top:6px}
+.office .ranking .panel {border:none;text-align:center;padding:46px 0}
+.rank {margin-top:22px}
+.rank li {display:grid;grid-template-columns:34px 1fr 30% 105px;align-items:center;gap:10px;padding:16px 24px;border-top:1px solid var(--edge)}
+.rank li:last-child {padding-bottom:0}
+.rank li>span,.rank small {color:var(--muted)}
+.rank small {display:block;margin-top:3px}
+.rank strong {text-align:right;font-size:.92rem}
+.rank meter {width:100%;height:15px}
+.rank .rank-heading {color:var(--muted);background:#f7faf9;font-size:.83rem;font-weight:600}
+.rank .rank-heading strong {font-size:inherit}
+.rank meter::-webkit-meter-optimum-value {background:#238165}
+.office .enabled {color:#106046}
+.office .locked {color:#953e24}
+.office .users td:last-child button {min-width:112px}
+@media(min-width:801px){
+ .office .fares td:first-child {width:23%}
+ .office .fares td:nth-child(2) {width:23%}
+ .office .fares td:last-child {width:1%}
+ .office .fares td:nth-child(4) {min-width:125px}
+}
+.office .source {display:flex;align-items:center;gap:5px;font-size:.84rem;margin-top:5px}
+.office dialog::backdrop {background:#081d22a3}
+.office .fare-editor {width:min(640px,94vw);border:0;padding:26px;color:var(--ink);border-radius:14px;max-height:90dvh;overscroll-behavior:contain}
+.office .close-editor {float:right}
+.fare-editor details {margin:10px 0 20px;cursor:pointer;color:var(--muted);font-size:.9rem}
+.fare-editor p {font-size:.9rem;margin-top:8px}
+.office .management .fare {grid-template-columns:1fr 1fr;padding:0;margin:20px 0 0;border:none;align-items:start}
+.office .fare button {grid-column:1/-1;justify-self:end}
+@media(min-width:961px){
+ .compact aside .brand b {display:none}
+ .compact aside .brand svg {margin:0}
+ .compact .rail-head,.compact .rail nav a,.compact .rail .return {justify-content:center}
+ .compact aside a>span {display:none;position:absolute;left:calc(100% + 8px);background:#102f2a;color:white;border-radius:6px;padding:9px 14px;white-space:nowrap;min-width:max-content}
+ .compact aside a:is(:hover,:focus-visible)>span {display:block}
+}
+@media(max-height:480px){
+ .office aside.rail {overflow-y:auto}
+ .rail nav {margin:8px 0}
+}
+@media(max-width:960px){
+ .office {padding-left:0}
+ .office aside.rail,.office .collapse {display:none}
+ .office .office-menu {display:inline-flex}
+ .office .drawer {margin:0;width:min(320px,89vw);height:100dvh;max-height:none;max-width:none;overflow-y:auto;overscroll-behavior:contain}
+
+ .office-bar {min-height:60px;gap:8px}
+}
+
+
+@media(max-width:1150px){
+ .office .management td,.office .management th {padding:12px}
+ .office .management form {grid-template-columns:1fr 1fr}
+}
+@media(max-width:800px){
+ .office .management {padding-top:22px}
+ .office .metrics,.office .management form,.office .management .fare {grid-template-columns:1fr;gap:14px}
+ .office-bar button span {display:none}
+ .office .admin-email {max-width:40vw;font-size:.78rem}
+ .office h1 {margin-bottom:18px}
+ .metrics>* {padding:16px}
+ .metrics strong {font-size:1.85rem}
+ .rank li {grid-template-columns:22px 1fr auto;padding:14px}
+ .rank meter,.rank .rank-heading i {display:none}
+ .office .management .fare button {width:100%;position:sticky;bottom:0;box-shadow:0 0 0 10px white}
+ .office .fare-editor {padding:18px;max-height:94dvh}
+ .office .management .fare {gap:12px;margin-top:14px}
+ .office .fares tbody td:nth-child(3) {font-weight:600;color:var(--leaf)}
+ .office .management label {font-size:.92rem}
+ .office .management :is(input,select) {font-size:16px}
+ .office .management thead {display:none}
+ .office .management :is(table,tbody,tr,td) {display:block;width:100%;border:0}
+ .office .management table {background:none}
+ .office .management tbody tr {padding:16px;background:white;border:1px solid var(--edge);margin-bottom:12px;border-radius:12px}
+ .office .management tbody td {width:100%;padding:4px 0;text-align:left}
+ .office .management tbody td::before {content:none}
+ .office .management tbody td:last-child {padding-top:10px}
+ .office td:last-child button {min-height:44px}
+ .office .management .fares td:nth-child(4) {display:flex;align-items:center;justify-content:space-between;color:var(--muted)}
+ .office .source {min-height:44px;margin:0}
+ .office .management .catalog-list td:nth-child(3)::before {content:'Chi phí dự kiến · '}
+ .office .management .catalog-list td:nth-child(4)::before {content:'Trạng thái · '}
+ .office .management .section-title {flex-wrap:wrap;gap:12px}
+}
+
+.office .management :is(input,select,button,a) {scroll-margin-block:88px 16px}
+@media(min-width:801px) and (max-width:1120px) {
+ .office .catalog-list td:last-child .actions {display:grid;justify-content:stretch;gap:6px}
+ .office .catalog-list td:last-child {width:124px}
+ .office .catalog-list td:nth-child(3) {min-width:112px}
+ .office .catalog-list td:nth-child(2) {min-width:140px}
+}
+.office .table-tools {display:grid;grid-template-columns:minmax(220px,1.65fr) repeat(2,minmax(155px,1fr));gap:14px}
+.office .table-tools:has(label:nth-child(5)) {grid-template-columns:minmax(235px,1.7fr) repeat(4,minmax(0,1fr))}
+.office .table-tools select {text-overflow:ellipsis}
+.office .result-line,.office .pager,.office .pager div,.office .pager label {display:flex;align-items:center;gap:10px}
+.office .result-line,.office .pager {justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.office .result-line {min-height:52px;scroll-margin-top:76px}
+.office .result-line:focus {outline:none}
+.office .result-line button {border:0;background:transparent;color:var(--leaf);padding:0 4px;text-decoration:underline}
+.office .pager {margin-top:18px}
+.office .pager select {width:auto;padding:8px}
+.office .pager button {padding:8px;min-width:44px}
+.office .pager label {font-weight:400}
+@media(max-width:1290px) {
+ .office .table-tools:has(label:nth-child(5)) {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .office .table-tools:has(label:nth-child(5)) label:first-child {grid-column:1/-1}
+}
+@media(max-width:800px) {
+ .office .table-tools,.office .table-tools:has(label:nth-child(5)) {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .office .table-tools label:first-child {grid-column:1/-1}
+ .office .pager,.office .pager label,.office .pager div {gap:6px}
+ .office .pager {margin-top:6px}
+}
+@media(max-width:410px) {
+ .office .pager div {justify-content:space-between;width:100%}
+}
+
+.office .management .fare:has(.field-error) button { position:static; box-shadow:none }
+
+
+.office {background:#f4f7f6}
+.office .rail {background:linear-gradient(165deg,#073f37,#102f32)}
+.rail a[aria-current] {background:#c9f3df;color:#073d34}
+.office .office-bar {min-height:66px}
+.office .management h1 {letter-spacing:-.035em}
+.office .management :is(input,select,textarea) {border-radius:10px}
+.office .management button {min-height:42px;border-radius:10px}
+.office .management .close-editor {border-radius:50%}
+.office .management th,.rank .rank-heading {color:#385952;background:#ebf4ef}
+.office tbody tr {transition:background var(--quick)}
+.office tbody tr:hover {background:#f3faf6}
+.office .ranking,.office .metrics>* {border-radius:18px}
+.office .metrics strong {color:var(--leaf);font-size:clamp(2rem,3vw,2.7rem)}
+.office .metrics div svg {color:#8b4e10;background:#fff0d9}
+.office .table-tools {align-items:end}
+@media(min-width:961px) and (prefers-reduced-motion:no-preference){
+  .office {transition:padding-left 220ms var(--ease)}
+  .office aside.rail {transition:width 220ms var(--ease)}
+  .office:not(.compact) aside a span,.office.compact aside a:is(:hover,:focus-visible)>span {animation:fade .18s var(--ease)}
+  .office aside a span {white-space:nowrap}
+}

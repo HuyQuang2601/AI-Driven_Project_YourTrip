@@ -23,7 +23,7 @@ class DestinationApiTests {
     @Test
     void adminChangesPersistAndGuestsCanFilter() throws Exception {
         String marker = java.util.UUID.randomUUID().toString();
-        long area = jdbc.sql("SELECT MIN(id) FROM area").query(Long.class).single();
+        long area = jdbc.sql("SELECT MIN(id) FROM area WHERE city='Hà Nội'").query(Long.class).single();
         String details = """
                 {"name":"Demo","category":"Tour","interest":"%s","estimatedVnd":5000,"areaId":%d}
                 """.formatted(marker, area);

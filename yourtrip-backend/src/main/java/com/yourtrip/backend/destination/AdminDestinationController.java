@@ -1,5 +1,6 @@
 package com.yourtrip.backend.destination;
 
+import static com.yourtrip.backend.destination.DefaultRegion.REGION;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.List;
@@ -27,7 +28,7 @@ public class AdminDestinationController {
     @GetMapping("/areas")
     public List<Area> areas() {
         accounts.requireAdmin();
-        return jdbc.sql("SELECT id, city, name FROM area ORDER BY city, name")
+        return jdbc.sql("SELECT id, city, name FROM area WHERE city=? ORDER BY name").param(REGION.city())
                 .query(Area.class).list();
     }
 
@@ -38,7 +39,7 @@ public class AdminDestinationController {
     private JdbcClient.StatementSpec details(String sql, Details d) {
         if (!valid(d.name(), 180) || !valid(d.category(), 80) || !valid(d.interest(), 80)
                 || d.estimatedVnd() == null || d.estimatedVnd() < 0 || d.areaId() == null
-                || jdbc.sql("SELECT id FROM area WHERE id = ?").param(d.areaId()).query(Long.class).optional().isEmpty()) {
+                || jdbc.sql("SELECT id FROM area WHERE id = ? AND city=?").params(d.areaId(),REGION.city()).query(Long.class).optional().isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
         return jdbc.sql(sql).param("name", d.name().strip()).param("area", d.areaId())
@@ -63,8 +64,9 @@ public class AdminDestinationController {
         accounts.requireAdmin();
         checkUpdated(details("""
                 UPDATE destination SET name=:name, area_id=:area, category=:category,
-                    interest=:interest, estimated_vnd=:cost, cost_confirmed=true WHERE id=:id
-                """, d).param("id", id).update());
+                    interest=:interest, estimated_vnd=:cost, cost_confirmed=true WHERE id=:id AND region_verified
+                    AND area_id IN (SELECT id FROM area WHERE city=:city)
+                """, d).param("city",REGION.city()).param("id", id).update());
     }
 
     @PatchMapping("/destinations/{id}/status")
@@ -73,8 +75,8 @@ public class AdminDestinationController {
                        @PathVariable long id, @RequestBody Status status) {
         accounts.requireAdmin();
         if (status.open() == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
-        checkUpdated(jdbc.sql("UPDATE destination SET is_open=? WHERE id=?")
-                .param(status.open()).param(id).update());
+        checkUpdated(jdbc.sql("UPDATE destination SET is_open=? WHERE id=? AND region_verified AND area_id IN (SELECT id FROM area WHERE city=?)")
+                .params(status.open(), id, REGION.city()).update());
     }
 
     private static void checkUpdated(int rows) {

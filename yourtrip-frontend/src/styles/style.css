@@ -1,0 +1,236 @@
+@font-face{font-family:BeVietnam;src:url('/fonts/BeVietnamPro-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:BeVietnam;src:url('/fonts/BeVietnamPro-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:BeVietnam;src:url('/fonts/BeVietnamPro-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root {
+  --ink:#102f32; --leaf:#006453; --muted:#526568; --paper:#f7f9f6; --edge:#dbe6df; --wash:#e5f3ed;
+  --radius:20px; --control:12px; --shadow:0 6px 24px #123d3310;
+  --ease:cubic-bezier(.2,.75,.25,1); --quick:180ms var(--ease);
+  --warm:#9a4b1e; --sans:BeVietnam,"Segoe UI",Arial,sans-serif; --serif:"Times New Roman",serif;
+  color:var(--ink); background:var(--paper); font:16px/1.55 var(--sans); font-variant-numeric:tabular-nums
+}
+* { box-sizing:border-box; min-width:0 }
+body,h1,h2,h3,p,ul,ol,fieldset { margin:0 }
+ul,ol,fieldset,legend { padding:0; border:0; list-style:none }
+h1,h2,h3,legend { letter-spacing:-.025em; line-height:1.35; overflow-wrap:anywhere }
+h1 { font-size:clamp(1.85rem,3.3vw,2.85rem); margin-bottom:28px }
+h2,legend { font-size:clamp(1.2rem,2vw,1.55rem); font-weight:700 }
+h3 { font-size:1.04rem }
+p,small { color:var(--muted); overflow-wrap:anywhere }
+small { font-size:.85rem }
+svg { flex:none }
+a { color:var(--leaf); text-underline-offset:4px }
+a:hover { color:#072f27 }
+:focus-visible { outline:3px solid #ad531e; outline-offset:4px }
+button,input,select,textarea { font:inherit; color:inherit }
+button,.primary { min-height:44px; padding:10px 16px; border-radius:9px; border:1px solid #c6d3cb; background:white; font-size:.92rem; cursor:pointer; font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:9px; text-decoration:none }
+button:hover { background:var(--wash) }
+button:disabled { opacity:.52; cursor:default }
+.primary,.management form button:not([type=button]),.management .section-title button:first-child { background:var(--leaf); color:white; border-color:var(--leaf); padding:12px 20px }
+.primary:hover,.management form button:not([type=button]):hover,.home .create:hover { background:#093e33; color:white }
+label { display:grid; align-content:start; gap:7px; font-weight:600; font-size:.89rem }
+input,select,textarea { width:100%; background:#fff; min-height:47px; border:1px solid #bfcfc6; border-radius:8px; padding:10px 13px; font-size:1rem; font-weight:400 }
+textarea {resize:vertical}
+input::placeholder,textarea::placeholder {color:#667475}
+[role=alert]:not(:empty),[role=status]:not(:empty) { margin:16px 0; padding:15px 18px; background:var(--wash); border-radius:9px; color:var(--ink); font-size:.95rem }
+[role=alert]:not(:empty) {
+  display:block; color:#b42318; background:transparent; padding:0; margin:8px 0;
+  font-size:.875rem; line-height:1.5; font-weight:500; overflow-wrap:anywhere
+}
+label .field-error[role=alert] { margin:0; text-align:left; overflow-wrap:anywhere }
+form :is(input,select,textarea)[aria-invalid=true]:focus-visible {outline:2px solid #b42318;outline-offset:1px}
+:is(input,select,textarea)[aria-invalid=true] { border-color:#c33126 }
+.form-error { grid-column:1/-1 }
+.trip-day form:has(.field-error),.office .management form:has(.field-error) { align-items:start }
+.trip-day form:has(.field-error)>button,.office .management .crowd form:has(.field-error)>button { margin-top:29px }
+@media(max-width:800px){
+ .trip-day form:has(.field-error)>button,.office .management .crowd form:has(.field-error)>button { margin-top:0 }
+}
+.mast { position:relative; z-index:4; border-bottom:1px solid var(--edge); background:var(--paper) }
+.mast-inner,main,.connection { width:min(1240px,90%); margin:auto }
+.mast-inner,.page-title,.section-title,.day-title,.cost-row,.coast-hero,.saved a,.trip-day li,.preview-day li,.preview-day h3 { display:flex; align-items:center; justify-content:space-between; gap:16px }
+.mast-inner { min-height:78px }
+.mast a { text-decoration:none }
+.brand { display:flex; align-items:center; font-size:1.75rem; line-height:1; letter-spacing:-.05em; font-weight:700 }
+.brand span { font-weight:400 }
+.brand svg { width:38px; height:38px; padding:5px; color:#ffebbc; background:var(--leaf); border-radius:50%; margin-right:9px }
+.mast nav { display:flex; align-self:stretch; gap:36px }
+.mast nav a { display:grid; align-items:center; font-weight:600; font-size:.95rem; color:var(--muted); border-bottom:3px solid transparent; padding-top:3px }
+.mast nav a[aria-current],.mast nav a:hover { color:var(--leaf); border-color:var(--leaf) }
+.session { display:flex; align-items:center; gap:8px; background:var(--leaf); color:white; padding:11px 18px; font-size:.92rem; font-weight:600; border:none; border-radius:9px }
+.session:hover {background:#073b30;color:white}
+#menu-toggle {display:none}
+main {padding:42px 0 88px}
+.eyebrow {font-weight:700; text-transform:uppercase; font-size:.76rem; letter-spacing:.13em; color:var(--warm); margin-bottom:10px}
+.catalog {padding-top:28px}
+.coast-hero { min-height:152px; padding:24px 38px; border-radius:16px; background:linear-gradient(90deg,#052f34ec 5%,#052f34ac 40%,transparent 90%),url('/images/Thap_Rua.jpg') center 69%/cover; color:white }
+.coast-hero h1 {margin:0; font-size:clamp(2rem,3.5vw,3.25rem)}
+.coast-hero .eyebrow {color:#ffdfa5}
+.coast-hero .primary {background:var(--paper);color:var(--leaf);border:none}
+.coast-hero .primary:hover {background:var(--wash)}
+.switcher { display:flex; gap:28px; border-bottom:1px solid var(--edge); margin:14px 0 28px }
+.switcher button { padding:14px 0; background:none; color:var(--muted); border:0; border-bottom:3px solid transparent; border-radius:0 }
+.switcher button[aria-pressed=true] {color:var(--leaf);border-color:var(--leaf)}
+.section-title,.page-title { margin-bottom:23px }
+.page-title h1 {margin:0}
+.section-title h2 {margin-bottom:4px}
+.category {display:flex;align-items:center;gap:14px;white-space:nowrap}
+.category select {width:230px}
+.filters,.actions {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filters {align-items:end;margin:0 0 24px}
+.filters label {flex:1}
+.cards,.saved {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.catalog [role=status] {text-align:center}
+.panel,.management form,.management table,.empty,.saved a,.reports li {background:white;border:1px solid var(--edge);border-radius:14px;padding:clamp(20px,2.2vw,32px)}
+.empty {text-align:center;padding:76px 20px}
+.empty svg {width:50px;height:50px;color:var(--leaf);margin-bottom:20px}
+.empty p {margin:10px 0 18px}
+.saved a {height:100%;text-decoration:none;overflow-wrap:anywhere}
+.saved a:hover {border-color:var(--leaf)}
+.saved a strong {flex:1}
+.saved svg:first-child {background:var(--wash);width:44px;height:44px;border-radius:12px;padding:10px}
+.backlink {display:inline-block;margin-bottom:17px;font-size:.92rem;text-decoration:none;font-weight:600}
+.workspace {display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:28px;align-items:start}
+.builder fieldset,.ai-options:not([hidden]),.auth-panel form {display:grid;gap:20px}
+legend {margin-bottom:22px}
+.pair,.modes {display:grid;grid-template-columns:1fr 2fr;gap:16px}
+.modes {grid-template-columns:1fr 1fr;padding:5px;background:#eff2ec;gap:5px}
+.modes,.modes button {border-radius:10px}
+.modes button {border:0;background:none}
+.modes button[aria-pressed=true] {background:var(--leaf);color:white}
+.ai-options h2 {font-size:1.17rem}
+.overview>img {width:100%;aspect-ratio:3;object-fit:cover;border-radius:9px;margin-bottom:18px}
+.overview h2 {display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:1.25rem}
+.overview h2 svg {color:var(--leaf)}
+.cost-row {padding:15px 0;border-bottom:1px solid var(--edge);font-size:.94rem;flex-wrap:wrap}
+.cost-row b,.day-title strong {color:var(--leaf);font-weight:600;overflow-wrap:anywhere}
+.over b {color:#a23e1b}
+.overview p {margin-top:16px;font-size:.91rem}
+.overview ul {margin-top:10px;color:var(--warm);font-size:.9rem;overflow-wrap:anywhere}
+.preview-day {margin:22px 0}
+.preview-day h3,.day-title {background:var(--wash);padding:12px 16px;border-radius:9px;color:var(--leaf)}
+.preview-day li {padding:12px 0;border-bottom:1px solid var(--edge);font-size:.92rem;overflow-wrap:anywhere}
+.preview-day li b {font-weight:600;flex:none}
+.preview-day ol {border-left:2px solid #e4b77c;margin:14px 0 0 10px;padding-left:18px}
+.itinerary {grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.itinerary aside {grid-column:2;grid-row:1}
+.trip-day {margin-bottom:20px}
+.trip-day h2 {font-size:1.15rem}
+.trip-day p {margin:18px 0}
+.trip-day li {padding:16px 0;border-bottom:1px solid var(--edge);flex-wrap:wrap;overflow-wrap:anywhere}
+.trip-day form {display:flex;gap:12px;align-items:end;margin-top:18px}
+.trip-day label {flex:1}
+.trip-day h3 {border-top:1px solid var(--edge);margin-top:26px;padding-top:20px}
+.trip-day button {padding:10px 13px}
+.auth-layout {display:grid;grid-template-columns:1fr 1fr;max-width:1020px;align-items:stretch;padding-top:6vh}
+.auth-photo {display:flex;align-items:end;color:white;padding:16px;background:linear-gradient(transparent 65%,#102530ed),url('/images/Doan_Mon_Gate_1.jpg') center/cover;border-radius:18px 0 0 18px}
+.auth-panel {padding:clamp(26px,4vw,60px);background:white;border-radius:0 18px 18px 0}
+.auth-panel h1 {font-size:2rem;margin-bottom:8px}
+.auth-panel form {margin:26px 0 8px}
+.auth-panel>button {border:0;padding:8px 0;color:var(--leaf);text-decoration:underline}
+.management form {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:20px;margin:22px 0}
+.management table {border-collapse:separate;border-spacing:0;width:100%;text-align:left;padding:0;font-size:.91rem;overflow:hidden}
+th,td {padding:15px 16px;overflow-wrap:anywhere}
+th {background:var(--wash)}
+td {border-top:1px solid var(--edge)}
+td:first-child {width:28%}
+td:last-child {width:230px}
+td small {display:block;margin-top:4px}
+.management form h2 {grid-column:1/-1}
+.reports li {margin:12px 0}
+@media(max-width:980px){
+ .cards,.saved,.management form {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workspace {grid-template-columns:1fr 1fr;gap:16px}
+ .trip-day form {display:grid}
+ .mast nav {gap:18px}
+ .management table {font-size:.84rem}
+ td,th {padding:12px}
+}
+@media(max-width:790px){
+ .workspace,.auth-layout {grid-template-columns:1fr}
+ .itinerary aside {grid-column:auto;grid-row:auto}
+ .auth-photo {display:none}
+ .auth-panel {border-radius:14px}
+ .mast-inner {min-height:68px;gap:10px}
+ .brand {font-size:1.4rem}
+ .brand svg {width:32px;height:32px}
+ #menu-toggle {display:flex;order:3;padding:10px;border:0;background:none}
+ .mast nav {display:none}
+ .mast nav.expanded {position:absolute;top:100%;left:0;width:100%;display:grid;padding:10px 5% 22px;background:var(--paper);border-bottom:1px solid var(--edge);gap:0}
+ .mast nav a {padding:14px 0}
+ .session {margin-left:auto;font-size:.84rem;padding:11px 13px}
+ .session svg {display:none}
+ .coast-hero {padding:24px;align-items:start;flex-direction:column;gap:22px;background-position:center}
+ .section-title,.page-title,.filters {flex-direction:column;align-items:stretch}
+ .category {justify-content:space-between}
+ .category select {width:60%}
+ .management thead {display:none}
+ .management table,.management tbody,.management tr,.management td {display:block;width:100%;border:0}
+ .management table {background:none}
+ .management tr {padding:14px;background:white;border:1px solid var(--edge);margin-bottom:12px;border-radius:12px}
+ .management td {padding:5px}
+ .management td:nth-child(3):before {content:'Chi phí dự kiến · '}
+ .management td:nth-child(4):before {content:'Trạng thái · '}
+}
+@media(max-width:580px){
+ main,.catalog {padding-top:22px}
+ .cards,.saved,.management form {grid-template-columns:1fr;gap:24px}
+ .switcher {gap:19px;margin:8px 0 22px}
+ .switcher button,.modes button {font-size:.84rem}
+ .modes button {padding:10px 4px}
+ .pair {grid-template-columns:1fr 1.7fr}
+ .cost-row,.preview-day h3,.preview-day li {flex-wrap:wrap;gap:6px}
+ .trip-day .actions {gap:6px}
+ .trip-day button {font-size:.84rem}
+ .coast-hero h1 {font-size:1.75rem}
+ .coast-hero .primary {font-size:.85rem;padding:10px 14px}
+ .auth-layout {padding-top:24px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after {transition:none!important}}
+
+.saved small {display:block;font-weight:400;margin-top:4px}
+.saved a {gap:12px}
+.auth-panel form [role=alert] {margin:0}
+.day-title {flex-wrap:wrap}
+.day-title strong {font-size:.95rem}
+.trip-day form button {min-height:47px}
+.trip-day button:not(.primary):last-child {color:#8a371f}
+@media(min-width:981px) {
+ .itinerary aside {position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
+}
+@media(max-width:380px) {
+ .brand {font-size:1.24rem}
+ .session {padding:10px}
+ .switcher {gap:12px}
+ .switcher button {font-size:.78rem}
+}
+
+.budget-note {padding:12px 14px;border-radius:8px;background:#fff2dd;color:#704115;font-weight:600}
+.budget-note.OVER {background:#ffede5;color:#902e16}
+.budget-note.WITHIN {background:var(--wash);color:var(--leaf)}
+.missing-costs {margin:14px 0;font-size:.9rem}
+.missing-costs summary {cursor:pointer;font-weight:600}
+.missing-costs li {padding:8px 0}
+.missing-costs small,.activity-price small {display:block}
+.activity-price {font-size:.9rem;overflow-wrap:anywhere}
+.activity-price small {margin:4px 0}
+.activity-price b {font-weight:600;color:var(--leaf)}
+.preview-day .activity-price {max-width:60%;text-align:right}
+@media(max-width:580px){.preview-day .activity-price{max-width:100%;text-align:left}.preview-day li{display:grid}}
+
+.hn-credit { display:block; font-size:.76rem; margin-top:5px; line-height:1.4 }
+.hn-credit a { color:inherit; text-decoration:underline }
+.gallery figcaption>div { margin-right:auto }
+.gallery .hn-credit { color:white; text-shadow:0 1px 3px #000 }
+.home .gallery .hn-credit a { display:inline; color:inherit; font-size:inherit }
+
+
+
+.gallery img { object-position:center 66% }
+@media(max-width:640px) {
+  .gallery img { object-position:center bottom }
+  .gallery .hn-credit { font-size:.68rem; font-weight:500; line-height:1.2 }
+}
+
+@media(max-width:640px) {
+  .coast-hero { background-image:linear-gradient(90deg,#052f34ec,#052f34ab 76%,#052f3440),url('/images/Thap_Rua.jpg') }
+}

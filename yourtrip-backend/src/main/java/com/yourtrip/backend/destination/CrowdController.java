@@ -1,5 +1,6 @@
 package com.yourtrip.backend.destination;
 
+import static com.yourtrip.backend.destination.DefaultRegion.REGION;
 import com.yourtrip.backend.account.Accounts;
 import java.time.LocalDate;
 import java.time.DayOfWeek;
@@ -24,8 +25,9 @@ public class CrowdController {
         accounts.requireAdmin();
         return db.sql("""
                 SELECT area_id, period_type, period_start, crowd_level, source FROM crowd_report
+                WHERE area_id IN (SELECT id FROM area WHERE city=?)
                 ORDER BY period_start DESC, area_id, period_type
-                """).query((r,n)->new Report(r.getLong(1),Period.valueOf(r.getString(2)),
+                """).param(REGION.city()).query((r,n)->new Report(r.getLong(1),Period.valueOf(r.getString(2)),
                         r.getDate(3).toLocalDate(),Level.valueOf(r.getString(4)),r.getString(5))).list();
     }
 
@@ -36,7 +38,7 @@ public class CrowdController {
                 || r.source()==null || r.source().isBlank() || r.source().strip().length()>250
                 || (r.period()==Period.MONTH && r.start().getDayOfMonth()!=1)
                 || (r.period()==Period.WEEK && r.start().getDayOfWeek()!=DayOfWeek.MONDAY)
-                || db.sql("SELECT id FROM area WHERE id=?").param(r.areaId()).query(Long.class).optional().isEmpty())
+                || db.sql("SELECT id FROM area WHERE id=? AND city=?").params(r.areaId(),REGION.city()).query(Long.class).optional().isEmpty())
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         String source=r.source().strip();
         db.sql("""

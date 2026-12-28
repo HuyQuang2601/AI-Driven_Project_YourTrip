@@ -1,0 +1,11 @@
+.community {margin:24px 0 12px; border-top:1px solid var(--edge); padding-top:18px; overflow-wrap:anywhere}
+.community h4 {font-size:1.1rem;margin:0 0 12px}
+.community form {display:grid; gap:12px; margin-bottom:14px}
+.community small {color:var(--muted);font-size:.85rem}
+.community .feedback {padding:12px 0;border-top:1px solid var(--edge)}
+.community .feedback p,.review-copy {white-space:pre-wrap;overflow-wrap:anywhere}
+.review-copy {min-width:150px;max-width:440px}
+.office .admin-thumb {width:96px;height:64px;border-radius:6px;object-fit:cover}
+.office .admin-preview {width:100%;max-height:190px;object-fit:contain;background:var(--wash)}
+.office .rail.drawer {overflow-y:auto}
+.community .actions,.office .actions {flex-wrap:wrap}

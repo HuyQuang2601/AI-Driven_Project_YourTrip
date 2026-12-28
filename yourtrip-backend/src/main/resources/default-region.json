@@ -1,9 +1,9 @@
 {
   "city": "Hà Nội",
   "center": "Hồ Hoàn Kiếm",
-  "lon": 105.852,
-  "lat": 21.0287,
-  "radius": 15000,
+  "lon": 105.8525357,
+  "lat": 21.0288313,
+  "radius": 30000,
   "places": [
     {
       "id": "5170c0c1f18f765a405977971d7c61073540f00101f901250703000000000092031148e1bb9320486fc3a06e204b69e1babf6d",
@@ -13,7 +13,9 @@
         "natural",
         "natural.water",
         "natural.water.inland"
-      ]
+      ],
+      "lon": 105.8525357,
+      "lat": 21.0288313
     },
     {
       "id": "5146ce81c7cc755a40598ef985f1d3093540f00102f9011b0f8a2900000000920319486fc3a06e67207468c3a06e68205468c4836e67204c6f6e67",
@@ -25,7 +27,9 @@
         "tourism",
         "tourism.sights",
         "tourism.sights.castle"
-      ]
+      ],
+      "lon": 105.8406237,
+      "lat": 21.0383903
     },
     {
       "id": "51fe9cec3220735a4059fbcb0a84420a3540f00102f901da0543140000000092032742e1baa36f2074c3a06e672044c3a26e2074e1bb99632068e1bb8d63205669e1bb8774204e616d",
@@ -35,7 +39,9 @@
         "entertainment",
         "entertainment.museum",
         "fee"
-      ]
+      ],
+      "lon": 105.7988403,
+      "lat": 21.0400774
     },
     {
       "id": "5146e74e352d765a40592895e81082063540f00102f90144f34514000000009203124e68c3a02074c3b92048e1bb8f61204cc3b2",
@@ -48,7 +54,9 @@
         "entertainment",
         "entertainment.museum",
         "heritage"
-      ]
+      ],
+      "lon": 105.8465093,
+      "lat": 21.0254222
     },
     {
       "id": "51961ca50218745a4059e60980d5db0e3540f00102f901170893000000000092030948e1bb932054c3a279",
@@ -58,7 +66,9 @@
         "natural",
         "natural.water",
         "natural.water.inland"
-      ]
+      ],
+      "lon": 105.8139655,
+      "lat": 21.0580419
     },
     {
       "id": "51985fbc8b80765a40592cd4e74efa053540f00102f9014e6ff8290000000092032142e1baa36f2074c3a06e67205068e1bba5206ee1bbaf205669e1bb8774204e616d",
@@ -68,7 +78,52 @@
         "entertainment",
         "entertainment.museum",
         "fee"
+      ],
+      "lon": 105.8515958,
+      "lat": 21.0233506
+    }
+  ],
+  "groups": {
+    "tourism": {
+      "label": "Du lịch",
+      "categories": [
+        "tourism.sights",
+        "tourism.attraction",
+        "entertainment.museum",
+        "leisure.park.nature_reserve",
+        "natural.water.inland"
+      ]
+    },
+    "entertainment": {
+      "label": "Giải trí",
+      "categories": [
+        "entertainment.cinema",
+        "entertainment.culture",
+        "entertainment.activity_park",
+        "entertainment.amusement_arcade",
+        "entertainment.theme_park",
+        "entertainment.water_park",
+        "entertainment.bowling_alley",
+        "entertainment.zoo",
+        "entertainment.aquarium",
+        "entertainment.escape_game",
+        "leisure.playground"
+      ]
+    },
+    "catering": {
+      "label": "Ăn uống",
+      "categories": [
+        "catering.restaurant",
+        "catering.fast_food",
+        "catering.cafe",
+        "catering.food_court"
+      ]
+    },
+    "accommodation": {
+      "label": "Lưu trú",
+      "categories": [
+        "accommodation"
       ]
     }
-  ]
+  }
 }

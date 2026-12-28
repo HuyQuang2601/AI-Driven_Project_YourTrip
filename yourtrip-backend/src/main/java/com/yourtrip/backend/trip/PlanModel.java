@@ -29,16 +29,20 @@ class PlanModel {
     }
 
     private record Candidate(long id,String name,String category,String interest,String priceType,
-                             Long cost,Long minimumCost,Long unitPrice,String unit,String scope) {}
+                             Long cost,Long minimumCost,Long unitPrice,String unit,String costKind,String scope,Double lon,Double lat,
+                             String groups,Double ratingScore,long savedTrips,long selections,Map<Integer,String> crowdByDay) {}
 
-    JsonNode generate(PlanController.Input input,List<PlanController.Place> places,boolean retry) {
+    JsonNode generate(PlanController.Input input,List<PlanController.Place> places,Map<Long,Map<Integer,String>> levels,boolean retry) {
         if(endpoint.isBlank() || model.isBlank())
             throw new PlanController.PlanError(503,"Chưa cấu hình dịch vụ AI. Bạn có thể chọn bản minh họa.");
         if(GEMINI_URL.equals(endpoint) && key.isBlank())
             throw new PlanController.PlanError(503,"Chưa cấu hình GEMINI_API_KEY cho backend.");
         String instructions="Lập lịch du lịch. Trả duy nhất JSON theo schema: "+schema+
                 ". Đủ số ngày theo thứ tự từ 1. Mỗi ngày ít nhất một điểm. Chỉ dùng ID trong danh mục; "+
-                "Ưu tiên điểm phù hợp sở thích, trong phạm vi "+REGION.city()+" quanh "+REGION.center()+", đa dạng, hạn chế lặp. "+
+                "Ưu tiên sở thích, trong bán kính "+REGION.radius()+" mét từ "+REGION.center()+" kể cả ngoài địa giới thành phố. "+
+                "Gom điểm gần nhau theo lon,lat và sắp xếp để giảm quãng đường từng ngày. "+
+                "Danh sách đã xếp theo sở thích, ngân sách và độ tin cậy của đánh giá. Khi các điểm cùng nhóm phù hợp tương đương, ưu tiên điểm đứng trước. Ưu tiên ratingScore cao từ đánh giá YourTrip đã duyệt. Nếu thiếu, xét số lịch trình đã lưu savedTrips rồi số lần được chọn selections. Đây không phải lượt khách. Chỉ dùng crowdByDay để xét độ đông. "+
+                (Boolean.TRUE.equals(input.quiet())?"Ưu tiên QUIET, tránh BUSY theo crowdByDay đúng ngày; thiếu báo cáo là chưa biết. ":"")+
                 "Để bám ngân sách, ưu tiên cost đã xác nhận, gồm FREE. FROM chỉ là mức tối thiểu. "+
                 "Có thể chọn UNKNOWN, VARIABLE hoặc thiếu số khách nếu phù hợp. null không phải miễn phí. "+
                 "Chỉ trả mã điểm, không tự tạo giá. "+
@@ -46,10 +50,11 @@ class PlanModel {
                 (retry?"Kiểm tra lại cấu trúc, mã điểm và tổng chi trước khi trả lời.":"");
         var candidates=places.stream().map(p->{
             var quote=p.quote();
-            var ticket=quote.priceType()==com.yourtrip.backend.destination.TicketCatalog.PriceType.UNKNOWN ? null : quote.price();
+            var ticket=quote.priceType()==com.yourtrip.backend.destination.pricing.TicketCatalog.PriceType.UNKNOWN ? null : quote.price();
             return new Candidate(p.id(),p.name(),p.category(),p.interest(),quote.priceType().name(),
                     p.cost(),quote.minimumCost(),ticket==null?null:ticket.amount(),
-                    ticket==null?null:ticket.unit().name(),ticket==null?null:ticket.ticketLabel());
+                    ticket==null?null:ticket.unit().name(),quote.costKind().name(),ticket==null?null:ticket.ticketLabel(),
+                    p.lon(),p.lat(),p.groups(),p.rank(),p.trips(),p.selections(),levels.getOrDefault(p.areaId(),Map.of()));
         }).toList();
         var data=Map.of("city",REGION.city(),"scope",REGION.filter(),"days",input.days(),"budgetVnd",input.budget(),"preferences",input.preferences(),
                 "guests",input.guests()==null?"unknown":input.guests(),"openDestinations",candidates);

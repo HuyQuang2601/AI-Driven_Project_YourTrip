@@ -1,8 +1,9 @@
 package com.yourtrip.backend.trip;
 
+import static com.yourtrip.backend.destination.DefaultRegion.REGION;
 import com.yourtrip.backend.account.Accounts;
 import java.math.BigInteger;
-import com.yourtrip.backend.destination.TicketCatalog.Quote;
+import com.yourtrip.backend.destination.pricing.TicketCatalog.Quote;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import java.util.*;
 import org.springframework.http.HttpStatus;
@@ -20,7 +21,7 @@ public class TripController {
     public TripController(JdbcClient db, Accounts accounts) { this.db = db; this.accounts = accounts; }
 
     @org.springframework.beans.factory.annotation.Autowired
-    private com.yourtrip.backend.destination.TicketCatalog tickets;
+    private com.yourtrip.backend.destination.pricing.TicketCatalog tickets;
 
     public record Summary(String id, String name) {}
 
@@ -92,14 +93,14 @@ public class TripController {
         Integer count=guests(key);
         var items = new HashMap<Long,List<Item>>();
         db.sql("""
-                SELECT a.day_id,a.id,d.name,d.is_open,a.cost_vnd,d.geoapify_id,d.cost_confirmed,ar.city FROM activity a
+                SELECT a.day_id,a.id,d.name,d.is_open,a.cost_vnd,d.geoapify_id,d.cost_confirmed,ar.city,d.category FROM activity a
                 JOIN destination d ON d.id=a.destination_id JOIN area ar ON ar.id=d.area_id JOIN trip_day t ON t.id=a.day_id
                 WHERE t.trip_id=? ORDER BY a.day_id,a.position
                 """).param(trip.id()).query(rs -> {
                     while(rs.next()) {
                         long stored=rs.getLong(5);
                         // A saved non-zero charge is a historical total. Never multiply it again.
-                        Quote quote=tickets.quote(rs.getString(6),stored!=0 || rs.getBoolean(7),stored,count);
+                        Quote quote=tickets.quote(rs.getString(6),stored!=0 || rs.getBoolean(7),stored,count).withCategory(rs.getString(9));
                         items.computeIfAbsent(rs.getLong(1), ignored -> new ArrayList<>())
                                 .add(new Item(rs.getLong(2),rs.getString(3),rs.getBoolean(4),quote.cost(),quote,rs.getString(8)));
                     }
@@ -148,8 +149,8 @@ public class TripController {
         long id = lockDay(key,day);
         require(input.destinationId()!=null);
         Integer count=guests(key);
-        long cost = db.sql("SELECT estimated_vnd,cost_confirmed,geoapify_id FROM destination WHERE id=? AND is_open FOR SHARE")
-                .param(input.destinationId()).query((rs,row) ->
+        long cost = db.sql("SELECT estimated_vnd,cost_confirmed,geoapify_id FROM destination WHERE id=? AND is_open AND region_verified AND area_id IN (SELECT id FROM area WHERE city=?) FOR SHARE")
+                .params(input.destinationId(),REGION.city()).query((rs,row) ->
                     tickets.quote(rs.getString(3),rs.getBoolean(2),rs.getLong(1),count).stored()).optional()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT));
         int position = db.sql("SELECT COALESCE(MAX(position),0)+1 FROM activity WHERE day_id=?")

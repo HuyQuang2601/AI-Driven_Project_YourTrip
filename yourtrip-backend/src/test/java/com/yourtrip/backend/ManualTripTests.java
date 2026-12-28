@@ -20,7 +20,13 @@ class ManualTripTests {
             long place = db.sql("SELECT id FROM destination WHERE name='Bảo tàng Điêu khắc Chăm'").query(Long.class).single();
             var old = owner.ok("POST","trips","{\"name\":\"Đà Nẵng\",\"days\":1,\"budget\":90000}",201);
             String path = "trips/"+old.get("id").asString();
-            var saved = owner.ok("POST",path+"/days/1/activities","{\"destinationId\":"+place+"}",200);
+            assertEquals(409,owner.call("POST",path+"/days/1/activities","{\"destinationId\":"+place+"}").statusCode());
+            // Reproduce an activity saved before the region restriction.
+            db.sql("""
+                    INSERT INTO activity(day_id,destination_id,position,cost_vnd)
+                    SELECT td.id,?,1,60000 FROM trip_day td JOIN trip t ON t.id=td.trip_id WHERE t.public_id=?
+                    """).params(place,old.get("id").asString()).update();
+            var saved=owner.ok("GET",path,"",200);
             assertEquals("60000",saved.path("total").asString());
             var plan = owner.ok("POST","plans/preview","""
                 {"name":"Hà Nội","days":6,"budget":900000,"guests":1,"preferences":"","demo":true}
@@ -45,7 +51,7 @@ class ManualTripTests {
             owner.login();
             db.sql("""
                 INSERT INTO destination(area_id,name,category,interest,estimated_vnd,cost_confirmed,geoapify_id)
-                SELECT MIN(id),?,'Tour','art',0,false,? FROM area
+                SELECT MIN(id),?,'Tour','art',0,false,? FROM area WHERE city='Hà Nội'
                 """).params(name,name).update();
             long id = db.sql("SELECT id FROM destination WHERE geoapify_id=?").param(name).query(Long.class).single();
             var trip = owner.ok("POST","trips","{\"name\":\"Test\",\"days\":1,\"budget\":100}",201);
@@ -86,7 +92,12 @@ class ManualTripTests {
             assertEquals(1,owner.ok("GET","trips","",200).size());
             assertEquals(0,other.ok("GET","trips","",200).size());
             assertEquals(404,other.call("GET",path,"").statusCode());
-            var place=db.sql("SELECT id FROM destination WHERE is_open ORDER BY estimated_vnd DESC LIMIT 1").query(Long.class).single();
+            String marker="activity-"+owner.email;
+            db.sql("""
+                INSERT INTO destination(area_id,name,category,interest,estimated_vnd)
+                SELECT MIN(id),?,'Tour','art',60000 FROM area WHERE city='Hà Nội'
+                """).param(marker).update();
+            var place=db.sql("SELECT id FROM destination WHERE name=?").param(marker).query(Long.class).single();
             String add="{\"destinationId\":"+place+"}";
             assertEquals(404,other.call("POST",day+"activities",add).statusCode());
             owner.ok("POST",day+"activities",add,200);
@@ -116,6 +127,7 @@ class ManualTripTests {
             assertEquals(401,owner.call("GET",path,"").statusCode());
         } finally {
             db.sql("DELETE FROM trip WHERE owner_id IN (SELECT id FROM app_account WHERE email IN (?,?))").params(owner.email,other.email).update();
+            db.sql("DELETE FROM destination WHERE name=?").param("activity-"+owner.email).update();
             db.sql("DELETE FROM app_account WHERE email IN (?,?)").params(owner.email,other.email).update();
         }
     }

@@ -8,6 +8,7 @@ yourtrip-backend/data/
 .env
 /yourtrip-backend/gemini.local.properties
 /yourtrip-backend/geoapify.local.properties
-/yourtrip-previews
+/docs/previews/
 README.md
 dia-diem-chua-co-gia-2026-12-14.csv
+*.local.properties

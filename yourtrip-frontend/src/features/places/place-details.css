@@ -1,0 +1,86 @@
+.place-card { position:relative; display:flex; flex-direction:column; height:100%; min-width:0; overflow-wrap:anywhere }
+.place-card h3 { font:700 1.24rem/1.4 var(--sans); letter-spacing:-.025em; margin:0 }
+.place-card h3 button { background:none; border:0; padding:0; font:inherit; letter-spacing:inherit; text-align:left; display:flex; gap:10px; align-items:center; justify-content:space-between; width:100% }
+.place-card h3 button::after { position:absolute; inset:0; content:''; border-radius:10px }
+.place-card h3 button:focus-visible::after { outline:3px solid #ba5b16; outline-offset:4px }
+.place-card h3 button span { flex:none; font:1.25rem "Segoe UI",sans-serif; color:var(--leaf) }
+.place-card h3 button:hover { color:var(--leaf); text-decoration:underline; text-underline-offset:4px }
+.place-card p { font-size:.94rem; margin:0 0 14px }
+.place-picture { position:relative; aspect-ratio:1.72; flex:none; margin-bottom:0; border-radius:12px; overflow:hidden; background:#dae6e4 }
+.place-picture img { width:100%; height:100%; display:block; object-fit:cover }
+.place-card .place-picture span { position:absolute; bottom:8px; left:8px; max-width:calc(100% - 16px); background:#102939e6; color:white; border-radius:5px; padding:5px 10px; font-size:.82rem; min-height:0 }
+.image-credit { overflow-wrap:anywhere; color:#47595d; font-size:.76rem; line-height:1.55; padding:7px 0; min-height:40px }
+.place-card .image-credit a { position:relative; z-index:1; display:inline; min-height:0; font-weight:500; text-decoration:underline; text-underline-offset:2px }
+.place-dialog .image-credit { padding:10px 22px 0; min-height:0 }
+.place-dialog .place-picture img { object-fit:contain; background:#102939 }
+.place-dialog .close-place { z-index:3 }
+.ticket { min-height:78px; align-content:start; margin-top:auto; display:grid; gap:3px; font-size:.91rem; padding:12px 0; border-top:1px solid var(--edge); color:#435554 }
+.ticket strong { font-size:1.08rem; font-weight:650; color:var(--leaf) }
+.credits { display:block; margin-top:12px }
+.place-dialog { width:min(92%,520px); padding:0; border:0; border-radius:14px; color:inherit; overflow:auto }
+.place-dialog::backdrop { background:#10293999 }
+.place-dialog .place-picture { border-radius:0; margin:0 }
+.close-place { position:absolute; right:12px; top:12px; z-index:2; width:44px; padding:0; font-size:1.5rem; border-radius:50% }
+.place-dialog section { padding:22px }
+.place-dialog .plan-link { display:inline-flex; align-items:center; background:var(--leaf); color:white; border-radius:8px; text-decoration:none; padding:12px 18px; font-weight:600; margin-top:6px }
+.place-dialog .ticket { min-height:auto }
+.place-dialog .ticket a { display:inline; text-decoration:underline }
+@media(max-width:850px) { .place-card h3 { font-size:1.16rem } }
+
+.ticket small {font-size:.81rem}
+.other-prices {margin:12px 0 20px}
+.other-prices summary {cursor:pointer;font-weight:600;color:var(--leaf);padding:8px 0}
+
+.place-rating {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  column-gap:10px;
+  margin-top:6px;
+  padding:6px 0;
+  color:var(--ink);
+  font-size:14px;
+  font-weight:500;
+  overflow-wrap:anywhere;
+}
+.place-rating a {color:#41464a; font-size:13px; white-space:normal}
+.place-rating [aria-hidden] {color:#92600b}
+
+
+.place-card {
+  background:white;border-radius:var(--radius);border:1px solid var(--edge);padding:0 20px 6px;
+  box-shadow:var(--shadow);transition:transform 230ms var(--ease),box-shadow 230ms var(--ease)
+}
+.place-card>.place-picture {
+  margin:-1px -21px 0;border-radius:var(--radius) var(--radius) 0 0;
+  background:var(--wash)
+}
+.place-card>.place-picture img {transition:transform .45s var(--ease);object-position:center 61%}
+.place-card>.image-credit {order:5;border-top:1px solid var(--edge);padding:10px 0 6px;min-height:0}
+.place-card>h3 {margin-top:14px}
+.place-card>h3 button span {background:var(--wash);width:32px;height:32px;display:grid;place-items:center;border-radius:50%}
+.place-card>h3 button::after {border-radius:var(--radius)}
+.place-card>h3 button:focus-visible {outline:0}
+.place-card>.image-credit a {display:inline-block;min-height:24px}
+.place-card .ticket.unknown {min-height:0;color:var(--muted);font-size:.88rem}
+.place-card>.favorite {
+  z-index:2;position:absolute;top:13px;right:13px;padding:0;min-width:44px;
+  border:0;background:white;border-radius:50%;box-shadow:0 3px 14px #132d2733;color:#0e5047
+}
+.place-card>.favorite[aria-pressed=true] {color:#b33442;background:#fff6f6}
+.favorite[aria-pressed=true] svg,.search-row [aria-pressed=true] svg {fill:currentColor}
+.place-dialog {width:min(94%,650px)}
+.place-dialog .place-picture {aspect-ratio:2}
+.place-dialog .place-picture img {object-fit:cover;object-position:center 60%}
+.place-dialog section {padding:22px 28px 28px}
+.place-dialog h3 {font-size:1.55rem}
+.place-dialog .plan-link {justify-content:center;min-height:48px;width:100%;border-radius:var(--control)}
+.place-dialog .plan-link:hover {background:#064135;color:white}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .place-card:hover:not(:has(dialog[open])) {transform:translateY(-4px);box-shadow:0 14px 32px #123c321a}
+  .place-card:hover:not(:has(dialog[open]))>.place-picture img {transform:scale(1.04)}
+}
+@media(max-width:580px){
+  .place-dialog section {padding:18px}
+  .place-dialog .place-picture {aspect-ratio:1.6}
+}
